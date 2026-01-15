@@ -22,7 +22,7 @@
             font-size: 2.5rem;
             /* Slightly smaller for compactness */
             margin-bottom: 0.25rem;
-            background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+            background: linear-gradient(45deg, #FF6B6B, #4361EE);
             background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -65,8 +65,8 @@
         transition: transform 0.2s, box-shadow 0.2s;
 
         &:focus-within {
-            border-color: #4ECDC4;
-            box-shadow: 0 4px 30px rgba(78, 205, 196, 0.1);
+            border-color: #4361EE;
+            box-shadow: 0 4px 30px rgba(67, 97, 238, 0.1);
         }
 
         .card-header {
@@ -97,8 +97,8 @@
                 transition: all 0.2s;
 
                 &:hover {
-                    color: #4ECDC4;
-                    background-color: rgba(78, 205, 196, 0.1);
+                    color: #4361EE;
+                    background-color: rgba(67, 97, 238, 0.1);
                 }
             }
         }
@@ -117,7 +117,7 @@
                 display: inline-block;
                 width: 8px;
                 height: 8px;
-                background-color: #4ECDC4;
+                background-color: #4361EE;
                 border-radius: 50%;
                 margin-right: 8px;
             }
@@ -216,7 +216,7 @@
             flex-shrink: 0;
 
             &:hover {
-                border-color: #4ECDC4;
+                border-color: #4361EE;
                 background-color: #252525;
                 color: #fff;
 
@@ -290,7 +290,7 @@
         }
 
         .format-btn {
-            background: linear-gradient(135deg, #4ECDC4, #556270);
+            background: linear-gradient(135deg, #4361EE, #556270);
             border: none;
             border-radius: 50%;
             /* Circular button */
@@ -303,13 +303,13 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 15px rgba(78, 205, 196, 0.3);
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
             font-size: 1.2rem;
 
             &:hover {
                 transform: scale(1.1) rotate(90deg);
                 /* Playful rotation */
-                box-shadow: 0 8px 25px rgba(78, 205, 196, 0.5);
+                box-shadow: 0 8px 25px rgba(67, 97, 238, 0.5);
             }
 
             &:active {

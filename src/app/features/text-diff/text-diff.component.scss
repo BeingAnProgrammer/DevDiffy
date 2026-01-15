@@ -17,7 +17,7 @@
 
         h1 {
             font-size: 2.5rem;
-            background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+            background: linear-gradient(45deg, #FF6B6B, #4361EE);
             background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -80,7 +80,7 @@
         flex-shrink: 0;
 
         .compare-btn {
-            background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+            background: linear-gradient(45deg, #FF6B6B, #4361EE);
             border: none;
             padding: 0.8rem 2.5rem;
             color: #121212;
@@ -133,7 +133,7 @@
                 gap: 1rem;
 
                 &:hover {
-                    border-color: #4ECDC4;
+                    border-color: #4361EE;
                     background: #252525;
 
                     .item-actions .delete-btn {
@@ -301,13 +301,13 @@
                     }
 
                     &.added {
-                        background-color: rgba(78, 205, 196, 0.15);
+                        background-color: rgba(67, 97, 238, 0.15);
 
                         .line-content {
-                            color: #4ECDC4;
+                            color: #4361EE;
 
                             .marker {
-                                color: #4ECDC4;
+                                color: #4361EE;
                             }
                         }
                     }
@@ -385,10 +385,10 @@
                         }
 
                         &.added {
-                            background-color: rgba(78, 205, 196, 0.1);
+                            background-color: rgba(67, 97, 238, 0.1);
 
                             .text {
-                                color: #4ECDC4;
+                                color: #4361EE;
                             }
                         }
 
