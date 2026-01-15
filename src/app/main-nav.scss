@@ -1,35 +1,81 @@
 /* Main Navigation */
 .main-nav {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    padding: 1rem 0;
-    margin-bottom: 0;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0.8rem 2rem;
     background-color: #121212;
-    /* Match background */
     border-bottom: 1px solid #333;
 
-    a {
-        color: #888;
-        text-decoration: none;
-        text-transform: uppercase;
-        font-size: 0.8rem;
-        letter-spacing: 1px;
-        padding: 0.5rem 1rem;
-        border-radius: 20px;
-        transition: all 0.2s;
-        font-family: 'Inter', sans-serif;
-        font-weight: 600;
+    .nav-center {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
 
-        &:hover {
-            color: #fff;
-            background-color: rgba(255, 255, 255, 0.05);
+        a {
+            color: #888;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+
+            &:hover {
+                color: #fff;
+                background-color: rgba(255, 255, 255, 0.05);
+            }
+
+            &.active {
+                color: #121212;
+                background-color: #4361EE;
+                box-shadow: 0 0 10px rgba(67, 97, 238, 0.4);
+            }
+        }
+    }
+
+    .nav-right {
+        display: flex;
+        justify-content: flex-end;
+        gap: 1rem;
+        align-items: center;
+
+        .social-icon {
+            color: #666;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            padding: 6px;
+            border-radius: 50%;
+
+            &:hover {
+                color: #4361EE;
+                background-color: rgba(67, 97, 238, 0.1);
+                transform: translateY(-2px);
+            }
+
+            svg {
+                width: 20px;
+                height: 20px;
+            }
+        }
+    }
+
+    @media (max-width: 768px) {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+
+        .nav-left {
+            display: none;
         }
 
-        &.active {
-            color: #121212;
-            background-color: #4361EE;
-            box-shadow: 0 0 10px rgba(67, 97, 238, 0.4);
+        .nav-right {
+            justify-content: center;
         }
     }
 }
