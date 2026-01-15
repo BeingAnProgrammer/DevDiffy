@@ -306,33 +306,18 @@
             box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
             font-size: 1.2rem;
 
+            /* Icon styles */
+            svg {
+                width: 28px;
+                height: 28px;
+                transition: transform 0.3s ease;
+            }
+
             &:hover {
-                transform: scale(1.1) rotate(90deg);
-                /* Playful rotation */
                 box-shadow: 0 8px 25px rgba(67, 97, 238, 0.5);
-            }
 
-            &:active {
-                transform: scale(0.95);
-            }
-
-            /* Hide text, use icon logic or just arrow */
-            span {
-                display: none;
-            }
-
-            &::after {
-                content: '→';
-            }
-
-            @media (max-width: 900px) {
-                &::after {
-                    content: '↓';
-                }
-
-                &:hover {
+                svg {
                     transform: scale(1.1);
-                    /* No rotation on mobile to keep arrow pointing down */
                 }
             }
         }
