@@ -1,59 +1,69 @@
-# DevDiffy
+# 🛠️ DevDiffy
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.6.
+**DevDiffy** is a modern, high-performance developer utility suite designed to streamline common development tasks. Built with a focus on speed, precision, and a premium user experience, it currently features a advanced JSON Formatter and a robust Text Comparison tool.
 
-## Development server
+---
 
-To start a local development server, run:
+## ✨ Key Features
 
-```bash
-ng serve
-```
+### 💎 JSON Formatter
+- **Smart Formatting**: Instantly beautify messy JSON strings with proper indentation and syntax highlighting.
+- **Validation**: Real-time error detection with helpful pointers to fix broken JSON.
+- **Copy to Clipboard**: One-click action to grab your formatted code.
+- **Collapsible Nodes**: Expand or collapse large JSON structures for easier navigation.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### 📝 Text Comparison (Diff)
+- **Side-by-Side View**: Compare two blocks of text or code with a clear, split-pane interface.
+- **Line Highlighting**: Automatically identifies additions, deletions, and modifications.
+- **Change Statistics**: Quick overview of the number of changes detected between versions.
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## 🚀 Tech Stack
 
-```bash
-ng generate component component-name
-```
+- **Framework**: [Angular 20](https://angular.dev/)
+- **Styling**: Vanilla SCSS with a focus on premium aesthetics and dark mode responsiveness.
+- **Language**: TypeScript for type-safe, maintainable code.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
-```
+## 🛠️ Getting Started
 
-## Building
+### Prerequisites
+- [Node.js](https://nodejs.org/) (LTS recommended)
+- [Angular CLI](https://github.com/angular/angular-cli)
 
-To build the project run:
+### Installation
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/BeingAnProgrammer/DevDiffy.git
+   cd DevDiffy
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the development server:
+   ```bash
+   npm start
+   ```
+4. Open your browser and navigate to `http://localhost:4200/`.
 
-```bash
-ng build
-```
+---
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## 🤝 Connect & Support
 
-## Running unit tests
+Liked the project? Show some love!
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+- **Follow me on GitHub**: [BeingAnProgrammer](https://github.com/BeingAnProgrammer) 🚀
+- **Let's connect on LinkedIn**: [R. V. Nitesh Kumar](https://www.linkedin.com/in/r-v-nitesh-kumar-18173519b/) 💼
+- **Star this Repository**: If you find this tool useful, please give it a ⭐ to keep the motivation going!
 
-```bash
-ng test
-```
+---
 
-## Running end-to-end tests
+## 📄 License
 
-For end-to-end (e2e) testing, run:
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details (or it's free for everyone!).
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+---
+*Made with ❤️ by [BeingAnProgrammer](https://github.com/BeingAnProgrammer)*
