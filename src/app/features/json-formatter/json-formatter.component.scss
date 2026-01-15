@@ -1,0 +1,417 @@
+.json-formatter-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    /* Reduced top/bottom padding */
+    font-family: 'Inter', sans-serif;
+    color: #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    box-sizing: border-box;
+    background-color: #121212;
+
+    header {
+        text-align: center;
+        margin-bottom: 1.5rem;
+        /* Reduced spacing */
+        /* More breathing room */
+        flex-shrink: 0;
+
+        h1 {
+            font-size: 2.5rem;
+            /* Slightly smaller for compactness */
+            margin-bottom: 0.25rem;
+            background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        p {
+            color: #888;
+            font-size: 1rem;
+        }
+    }
+
+    .editor-area {
+        display: flex;
+        gap: 2rem;
+        /* Increased gap */
+        align-items: stretch;
+        flex: 1;
+        min-height: 0;
+
+        @media (max-width: 900px) {
+            flex-direction: column;
+            height: auto;
+        }
+    }
+
+    .input-section,
+    .output-section {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+
+        /* Card Styles */
+        background-color: #1E1E1E;
+        border-radius: 16px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        border: 1px solid #333;
+        transition: transform 0.2s, box-shadow 0.2s;
+
+        &:focus-within {
+            border-color: #4ECDC4;
+            box-shadow: 0 4px 30px rgba(78, 205, 196, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+
+            label {
+                margin-bottom: 0;
+                /* Reset since it's in flex container now */
+            }
+
+            .download-btn {
+                background: none;
+                border: none;
+                color: #aaa;
+                cursor: pointer;
+                padding: 4px;
+                border-radius: 4px;
+                display: flex;
+                align-items: center;
+                transition: all 0.2s;
+
+                &:hover {
+                    color: #4ECDC4;
+                    background-color: rgba(78, 205, 196, 0.1);
+                }
+            }
+        }
+
+        label {
+            font-weight: 600;
+            color: #ccc;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+
+            &::before {
+                content: '';
+                display: inline-block;
+                width: 8px;
+                height: 8px;
+                background-color: #4ECDC4;
+                border-radius: 50%;
+                margin-right: 8px;
+            }
+        }
+    }
+
+    .output-section label::before {
+        background-color: #FF6B6B;
+    }
+
+    .controls {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0;
+        /* Remove padding as it's separate now */
+
+        @media (max-width: 900px) {
+            flex-direction: row;
+            padding: 1rem 0;
+        }
+
+        .format-btn {
+            background: linear-gradient(135deg, #4ECDC4, #556270);
+            border: none;
+            border-radius: 50%;
+            /* Circular button */
+            width: 60px;
+            height: 60px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(78, 205, 196, 0.3);
+            font-size: 1.2rem;
+
+            &:hover {
+                transform: scale(1.1) rotate(90deg);
+                /* Playful rotation */
+                box-shadow: 0 8px 25px rgba(78, 205, 196, 0.5);
+            }
+
+            &:active {
+                transform: scale(0.95);
+            }
+
+            /* Hide text, use icon logic or just arrow */
+            span {
+                display: none;
+            }
+
+            &::after {
+                content: '→';
+            }
+
+            @media (max-width: 900px) {
+                &::after {
+                    content: '↓';
+                }
+
+                &:hover {
+                    transform: scale(1.1);
+                    /* No rotation on mobile to keep arrow pointing down */
+                }
+            }
+        }
+
+        .history-list {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            align-items: center;
+            width: 100%;
+
+            h3 {
+                font-size: 0.8rem;
+                text-transform: uppercase;
+                color: #666;
+                margin-bottom: 0.5rem;
+                letter-spacing: 1px;
+            }
+
+            .history-item {
+                background-color: #2a2a2a;
+                border: 1px solid #333;
+                color: #aaa;
+                padding: 0.5rem;
+                border-radius: 8px;
+                cursor: pointer;
+                font-family: 'Fira Code', monospace;
+                font-size: 0.8rem;
+                width: 50px;
+                /* Square-ish or small rect */
+                height: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.2s;
+                overflow: hidden;
+
+                &:hover {
+                    background-color: #333;
+                    border-color: #4ECDC4;
+                    color: #fff;
+                    transform: translateY(-2px);
+                }
+
+                @media (max-width: 900px) {
+                    width: auto;
+                    min-width: 40px;
+                }
+            }
+
+            @media (max-width: 900px) {
+                flex-direction: row;
+                margin-top: 1rem;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+    }
+
+    /* Shared styles for editor look and feel */
+    textarea,
+    .json-output {
+        flex: 1;
+        width: 100%;
+        background-color: transparent;
+        /* Transparent background for inner area */
+        border: none;
+        /* Remove border from inner element */
+        padding: 0;
+        /* Remove padding from inner element */
+        color: #d4d4d4;
+        font-family: 'Fira Code', 'Consolas', monospace;
+        font-size: 14px;
+        box-sizing: border-box;
+        margin: 0;
+        overflow: auto;
+        line-height: 1.5;
+
+        /* Custom Scrollbar */
+        &::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+
+            &:hover {
+                background: rgba(255, 255, 255, 0.2);
+            }
+        }
+    }
+
+    textarea {
+        resize: none;
+
+        &::placeholder {
+            color: #444;
+        }
+
+        &:focus {
+            outline: none;
+        }
+    }
+
+    .output-wrapper {
+        position: relative;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+
+        .error-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            /* Cover full area */
+            background-color: rgba(30, 30, 30, 0.95);
+            color: #FF6B6B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-weight: bold;
+            backdrop-filter: blur(4px);
+            text-align: center;
+            padding: 2rem;
+            border: 1px solid #FF6B6B;
+        }
+    }
+}
+
+/* Syntax Highlighting Colors */
+:host ::ng-deep {
+    .key {
+        color: #9CDCFE;
+    }
+
+    .string {
+        color: #CE9178;
+    }
+
+    .number {
+        color: #B5CEA8;
+    }
+
+    .boolean {
+        color: #569CD6;
+    }
+
+    .null {
+        color: #569CD6;
+    }
+
+    /* Advanced Formatting Styles */
+    .code-line {
+        display: flex;
+        font-family: 'Fira Code', 'Consolas', monospace;
+        line-height: 1.5;
+        white-space: pre;
+        /* Preserve formatting */
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+    }
+
+    .line-num {
+        display: inline-block;
+        width: 3rem;
+        text-align: right;
+        padding-right: 1rem;
+        color: #555;
+        user-select: none;
+        flex-shrink: 0;
+        border-right: 1px solid #333;
+        margin-right: 0.5rem;
+    }
+
+    .code {
+        position: relative;
+    }
+
+    .toggle {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        position: relative;
+        cursor: pointer;
+        margin-right: 4px;
+        vertical-align: middle;
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            border-style: solid;
+            border-width: 4px 0 4px 6px;
+            border-color: transparent transparent transparent #888;
+            transition: transform 0.2s;
+        }
+
+        &.expanded::before {
+            transform: rotate(90deg);
+        }
+
+        &:hover::before {
+            border-left-color: #fff;
+        }
+    }
+
+    .collapsible-section {
+        overflow: hidden;
+        transition: height 0.3s ease;
+
+        &.collapsed {
+            display: none;
+            /* Simple toggle */
+        }
+    }
+
+    /* Highlight open bracket when collapsed */
+    .toggle:not(.expanded)~.bracket {
+        color: #aaa;
+    }
+}

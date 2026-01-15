@@ -1,0 +1,105 @@
+<div class="diff-container">
+    <header>
+        <h1>Text Comparator</h1>
+        <p>Paste two texts to check the difference.</p>
+    </header>
+
+    <div class="input-area">
+        <div class="text-card">
+            <label>Original Text</label>
+            <textarea [(ngModel)]="text1" placeholder="Paste original text..."></textarea>
+        </div>
+        <div class="text-card">
+            <label>Modified Text</label>
+            <textarea [(ngModel)]="text2" placeholder="Paste modified text..."></textarea>
+        </div>
+    </div>
+
+    <div class="actions">
+        <button (click)="compare()" class="compare-btn">Compare Text</button>
+    </div>
+
+    @if (history().length > 0) {
+    <div class="history-list">
+        <h3>Recent Comparisons</h3>
+        <div class="history-items">
+            @for (item of history(); track $index) {
+            <button class="history-item" (click)="restoreFromHistory(item)">
+                <span class="timestamp">{{ item.timestamp | date:'short' }}</span>
+                <span class="preview">Length: {{ item.text1.length }} vs {{ item.text2.length }}</span>
+            </button>
+            }
+        </div>
+    </div>
+    }
+
+    @if (hasDiff()) {
+    <div class="result-area">
+        <div class="result-header">
+            <label>Comparison Result</label>
+            <div class="view-toggles">
+                <button [class.active]="diffMode() === 'inline'" (click)="toggleView('inline')">Inline</button>
+                <button [class.active]="diffMode() === 'split'" (click)="toggleView('split')">Side-by-Side</button>
+            </div>
+        </div>
+
+        @if (diffMode() === 'inline') {
+        <div class="diff-output inline">
+            @for (line of diffResult(); track $index) {
+            <div class="diff-line" [ngClass]="line.type">
+                <div class="line-numbers">
+                    <span class="ln-old">{{ line.originalLineNumber || '' }}</span>
+                    <span class="ln-new">{{ line.newLineNumber || '' }}</span>
+                </div>
+                <div class="line-content">
+                    @if (line.type === 'removed') { <span class="marker">-</span> }
+                    @else if (line.type === 'added') { <span class="marker">+</span> }
+                    @else { <span class="marker"> </span> }
+                    <span class="content">{{ line.content }}</span>
+                </div>
+            </div>
+            }
+        </div>
+        }
+
+        @else {
+        <div class="diff-output split">
+            <table>
+                <colgroup>
+                    <col style="width: 50%">
+                    <col style="width: 50%">
+                </colgroup>
+                <tbody>
+                    @for (line of diffResult(); track $index) {
+                    <tr class="split-row">
+                        <td class="split-cell left" [ngClass]="{
+                                    'removed': line.type === 'removed',
+                                    'empty': line.type === 'added'
+                                }">
+                            @if(line.type !== 'added') {
+                            <div class="cell-content">
+                                <span class="ln">{{ line.originalLineNumber }}</span>
+                                <span class="text">{{ line.content }}</span>
+                            </div>
+                            }
+                        </td>
+                        <td class="split-cell right" [ngClass]="{
+                                    'added': line.type === 'added',
+                                    'empty': line.type === 'removed'
+                                }">
+                            @if(line.type !== 'removed') {
+                            <div class="cell-content">
+                                <span class="ln">{{ line.newLineNumber }}</span>
+                                <span class="text">{{ line.content }}</span>
+                            </div>
+                            }
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        }
+    </div>
+    }
+</div>

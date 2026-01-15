@@ -1,0 +1,384 @@
+.diff-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    color: #e0e0e0;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* Changed from height:100vh to min-height */
+    box-sizing: border-box;
+
+    header {
+        text-align: center;
+        margin-bottom: 1.5rem;
+        flex-shrink: 0;
+
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.25rem;
+        }
+
+        p {
+            color: #888;
+            margin: 0;
+        }
+    }
+
+    .input-area {
+        display: flex;
+        gap: 1.5rem;
+        flex-shrink: 0;
+        /* Prevent shrinking */
+        margin-bottom: 2rem;
+        height: 400px;
+        /* Fixed height for inputs as requested */
+
+        .text-card {
+            flex: 1;
+            background: #1e1e1e;
+            border-radius: 12px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #333;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+
+            label {
+                display: block;
+                color: #888;
+                margin-bottom: 0.5rem;
+                font-size: 0.9rem;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            textarea {
+                flex: 1;
+                background: transparent;
+                border: none;
+                color: #eee;
+                font-family: 'Fira Code', monospace;
+                font-size: 0.9rem;
+                resize: none;
+                /* User can't resize manually */
+                outline: none;
+                line-height: 1.5;
+            }
+        }
+    }
+
+    .actions {
+        /* ... existing styles ... */
+        text-align: center;
+        margin-bottom: 2rem;
+        flex-shrink: 0;
+
+        .compare-btn {
+            background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+            border: none;
+            padding: 0.8rem 2.5rem;
+            color: #121212;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+
+            &:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+            }
+        }
+    }
+
+    .history-list {
+        margin-bottom: 2rem;
+        flex-shrink: 0;
+
+        h3 {
+            font-size: 1rem;
+            color: #888;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .history-items {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+
+            .history-item {
+                background: #1e1e1e;
+                border: 1px solid #333;
+                border-radius: 8px;
+                padding: 0.5rem 1rem;
+                cursor: pointer;
+                transition: all 0.2s;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                min-width: 150px;
+
+                &:hover {
+                    border-color: #4ECDC4;
+                    background: #252525;
+                }
+
+                .timestamp {
+                    color: #ccc;
+                    font-size: 0.85rem;
+                    margin-bottom: 0.2rem;
+                }
+
+                .preview {
+                    color: #888;
+                    font-size: 0.75rem;
+                }
+            }
+        }
+    }
+
+    .result-area {
+        /* Remove flex: 1 to allow it to grow naturally */
+        background: #1e1e1e;
+        border-radius: 12px;
+        padding: 1rem;
+        border: 1px solid #333;
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 2rem;
+        /* Spacing at bottom of page */
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+
+            label {
+                color: #888;
+                margin: 0;
+                font-size: 0.9rem;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            .view-toggles {
+                display: flex;
+                background: #121212;
+                border-radius: 20px;
+                padding: 2px;
+
+                button {
+                    background: transparent;
+                    border: none;
+                    color: #666;
+                    padding: 0.4rem 1rem;
+                    border-radius: 18px;
+                    cursor: pointer;
+                    font-size: 0.85rem;
+                    font-family: inherit;
+                    font-weight: 600;
+                    transition: all 0.2s;
+
+                    &:hover {
+                        color: #ccc;
+                    }
+
+                    &.active {
+                        background: #333;
+                        color: #fff;
+                        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+                    }
+                }
+            }
+        }
+
+        .diff-output {
+            /* Allow natural height */
+            min-height: 200px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            padding: 1rem;
+            background: #161616;
+            border-radius: 8px;
+            overflow-x: auto;
+            /* Allow horizontal scroll for long lines */
+
+            &.inline {
+                .diff-line {
+                    display: flex;
+                    line-height: 1.5;
+
+                    &:hover {
+                        background-color: rgba(255, 255, 255, 0.05);
+                    }
+
+                    .line-numbers {
+                        display: flex;
+                        width: 4rem;
+                        /* Fixed width for numbers */
+                        flex-shrink: 0;
+                        user-select: none;
+                        color: #555;
+                        border-right: 1px solid #333;
+                        margin-right: 0.5rem;
+
+                        span {
+                            flex: 1;
+                            text-align: right;
+                            padding-right: 0.5rem;
+
+                            &.ln-old {
+                                border-right: 1px solid #2a2a2a;
+                            }
+                        }
+                    }
+
+                    .line-content {
+                        flex: 1;
+                        display: flex;
+
+                        .marker {
+                            width: 1.5rem;
+                            color: #666;
+                            user-select: none;
+                            text-align: center;
+                        }
+
+                        .content {
+                            flex: 1;
+                            white-space: pre-wrap;
+                            word-break: break-all;
+                        }
+                    }
+
+                    &.added {
+                        background-color: rgba(78, 205, 196, 0.15);
+
+                        .line-content {
+                            color: #4ECDC4;
+
+                            .marker {
+                                color: #4ECDC4;
+                            }
+                        }
+                    }
+
+                    &.removed {
+                        background-color: rgba(255, 107, 107, 0.15);
+
+                        .line-content {
+                            color: #FF6B6B;
+
+                            .marker {
+                                color: #FF6B6B;
+                            }
+                        }
+                    }
+
+                    &.unchanged {
+                        color: #888;
+                    }
+                }
+            }
+
+            &.split {
+                padding: 0;
+
+                table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    table-layout: fixed;
+
+                    td {
+                        padding: 0;
+                        vertical-align: top;
+                        border-bottom: 1px solid #222;
+
+                        &:first-child {
+                            border-right: 1px solid #333;
+                        }
+                    }
+
+                    .cell-content {
+                        display: flex;
+                        line-height: 1.5;
+                        padding: 2px 0;
+
+                        .ln {
+                            width: 3rem;
+                            flex-shrink: 0;
+                            text-align: right;
+                            padding-right: 0.5rem;
+                            color: #555;
+                            user-select: none;
+                            border-right: 1px solid #2a2a2a;
+                            margin-right: 0.5rem;
+                        }
+
+                        .text {
+                            flex: 1;
+                            white-space: pre-wrap;
+                            word-break: break-all;
+                            color: #ccc;
+                            padding-right: 0.5rem;
+                        }
+                    }
+
+                    .split-cell {
+                        background: #161616;
+
+                        &.removed {
+                            background-color: rgba(255, 107, 107, 0.1);
+
+                            .text {
+                                color: #FF6B6B;
+                            }
+                        }
+
+                        &.added {
+                            background-color: rgba(78, 205, 196, 0.1);
+
+                            .text {
+                                color: #4ECDC4;
+                            }
+                        }
+
+                        &.empty {
+                            background: repeating-linear-gradient(45deg,
+                                    #161616,
+                                    #161616 10px,
+                                    #1a1a1a 10px,
+                                    #1a1a1a 20px);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 800px) {
+    .input-area {
+        flex-direction: column;
+        height: auto;
+        flex: none;
+        /* Auto height on mobile */
+
+        .text-card {
+            min-height: 200px;
+        }
+    }
+}
