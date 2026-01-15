@@ -15,6 +15,7 @@ export class JsonFormatterComponent {
     errorMessage = signal('');
     history = signal<{ content: string, timestamp: number }[]>([]);
     copied = signal(false);
+    isFullScreen = signal(false);
 
     constructor() {
         this.loadHistory();
@@ -125,6 +126,10 @@ export class JsonFormatterComponent {
         } catch (e) {
             console.error('Download failed', e);
         }
+    }
+
+    toggleFullScreen() {
+        this.isFullScreen.update(v => !v);
     }
 
     // Handle clicks on the dynamically generated HTML

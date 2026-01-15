@@ -122,6 +122,28 @@
                 margin-right: 8px;
             }
         }
+
+        &.fullscreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1000;
+            margin: 0;
+            border-radius: 0;
+            box-shadow: none;
+
+            .output-wrapper {
+                height: 100%;
+                overflow: hidden;
+
+                .json-output {
+                    padding-bottom: 50px;
+                    /* Ensure last line is visible */
+                }
+            }
+        }
     }
 
     .output-section label::before {
