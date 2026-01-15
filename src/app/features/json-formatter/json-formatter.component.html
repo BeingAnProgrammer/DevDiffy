@@ -1,8 +1,35 @@
 <div class="json-formatter-container">
     <header>
         <h1>JSON Formatter</h1>
-        <p>Paste your JSON below to format it.</p>
     </header>
+
+    @if (history().length > 0) {
+    <div class="history-list">
+        <h3>Recent</h3>
+        <div class="history-items">
+            @for (item of history(); track $index) {
+            <button class="history-item" (click)="restoreFromHistory(item)">
+                <div class="item-content">
+                    <span class="timestamp">{{ item.timestamp | date:'short' }}</span>
+                    <span class="preview">{{ item.content | slice:0:30 }}...</span>
+                </div>
+                <div class="item-actions">
+                    <span class="delete-btn" (click)="deleteHistoryItem($index, $event)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                            </path>
+                            <line x1="10" y1="11" x2="10" y2="17"></line>
+                            <line x1="14" y1="11" x2="14" y2="17"></line>
+                        </svg>
+                    </span>
+                </div>
+            </button>
+            }
+        </div>
+    </div>
+    }
 
     <div class="editor-area">
         <div class="input-section">
@@ -13,47 +40,35 @@
 
         <div class="controls">
             <button (click)="formatJson()" class="format-btn" aria-label="Format JSON"></button>
-
-            @if (history().length > 0) {
-            <div class="history-list">
-                <h3>Recent</h3>
-                @for (item of history(); track $index) {
-                <button class="history-item" (click)="restoreFromHistory(item)">
-                    <div class="item-content">
-                        <span class="timestamp">{{ item.timestamp | date:'short' }}</span>
-                        <span class="preview">{{ item.content | slice:0:30 }}...</span>
-                    </div>
-                    <div class="item-actions">
-                        <span class="delete-btn" (click)="deleteHistoryItem($index, $event)">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <polyline points="3 6 5 6 21 6"></polyline>
-                                <path
-                                    d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
-                                </path>
-                                <line x1="10" y1="11" x2="10" y2="17"></line>
-                                <line x1="14" y1="11" x2="14" y2="17"></line>
-                            </svg>
-                        </span>
-                    </div>
-                </button>
-                }
-            </div>
-            }
         </div>
 
         <div class="output-section">
             <div class="card-header">
                 <label for="jsonOutput">Formatted JSON</label>
                 @if (formattedJsonHtml()) {
-                <button class="download-btn" (click)="downloadJson()" title="Download JSON">
-                    <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 -960 960 960" width="20"
-                        fill="currentColor">
-                        <path
-                            d="M480-320 280-520l56-58 104 104v-320h80v320l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z" />
-                    </svg>
-                </button>
+                <div class="actions">
+                    <button class="icon-btn" (click)="copyToClipboard()" title="Copy to Clipboard">
+                        @if (copied()) {
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="#4ECDC4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        } @else {
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        }
+                    </button>
+                    <button class="icon-btn" (click)="downloadJson()" title="Download JSON">
+                        <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 -960 960 960" width="20"
+                            fill="currentColor">
+                            <path
+                                d="M480-320 280-520l56-58 104 104v-320h80v320l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z" />
+                        </svg>
+                    </button>
+                </div>
                 }
             </div>
             <div class="output-wrapper">

@@ -4,21 +4,6 @@
         <p>Paste two texts to check the difference.</p>
     </header>
 
-    <div class="input-area">
-        <div class="text-card">
-            <label>Original Text</label>
-            <textarea [(ngModel)]="text1" placeholder="Paste original text..."></textarea>
-        </div>
-        <div class="text-card">
-            <label>Modified Text</label>
-            <textarea [(ngModel)]="text2" placeholder="Paste modified text..."></textarea>
-        </div>
-    </div>
-
-    <div class="actions">
-        <button (click)="compare()" class="compare-btn">Compare Text</button>
-    </div>
-
     @if (history().length > 0) {
     <div class="history-list">
         <h3>Recent Comparisons</h3>
@@ -46,6 +31,23 @@
         </div>
     </div>
     }
+
+    <div class="input-area">
+        <div class="text-card">
+            <label>Original Text</label>
+            <textarea [(ngModel)]="text1" placeholder="Paste original text..."></textarea>
+        </div>
+        <div class="text-card">
+            <label>Modified Text</label>
+            <textarea [(ngModel)]="text2" placeholder="Paste modified text..."></textarea>
+        </div>
+    </div>
+
+    <div class="actions">
+        <button (click)="compare()" class="compare-btn">Compare Text</button>
+    </div>
+
+
 
     @if (hasDiff()) {
     <div class="result-area">

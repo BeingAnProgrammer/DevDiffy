@@ -14,6 +14,7 @@ export class JsonFormatterComponent {
     formattedJsonHtml = signal('');
     errorMessage = signal('');
     history = signal<{ content: string, timestamp: number }[]>([]);
+    copied = signal(false);
 
     constructor() {
         this.loadHistory();
@@ -85,6 +86,25 @@ export class JsonFormatterComponent {
             this.saveHistory(this.jsonInput()); // Save the raw input
         } catch (e) {
             this.errorMessage.set('Invalid JSON: ' + (e as Error).message);
+        }
+    }
+
+    copyToClipboard() {
+        const json = this.jsonInput();
+        if (!json) return;
+
+        try {
+            const parsed = JSON.parse(json);
+            const content = JSON.stringify(parsed, null, 4);
+            navigator.clipboard.writeText(content).then(() => {
+                this.copied.set(true);
+                setTimeout(() => this.copied.set(false), 2000);
+            });
+        } catch (e) {
+            navigator.clipboard.writeText(json).then(() => {
+                this.copied.set(true);
+                setTimeout(() => this.copied.set(false), 2000);
+            });
         }
     }
 
