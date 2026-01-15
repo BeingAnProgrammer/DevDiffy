@@ -21,7 +21,7 @@ export class TextDiffComponent {
     text2 = signal('');
     diffResult = signal<DiffLine[]>([]);
     hasDiff = signal(false);
-    diffMode = signal<'inline' | 'split'>('inline');
+    diffMode = signal<'inline' | 'split'>('split');
     history = signal<{ text1: string, text2: string, timestamp: number }[]>([]);
 
     constructor() {
