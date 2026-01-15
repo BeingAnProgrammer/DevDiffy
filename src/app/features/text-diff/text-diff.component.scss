@@ -122,28 +122,64 @@
                 background: #1e1e1e;
                 border: 1px solid #333;
                 border-radius: 8px;
-                padding: 0.5rem 1rem;
+                padding: 0.5rem 0.8rem;
                 cursor: pointer;
                 transition: all 0.2s;
                 display: flex;
-                flex-direction: column;
                 align-items: center;
-                min-width: 150px;
+                justify-content: space-between;
+                /* Split content and delete btn */
+                min-width: 180px;
+                gap: 1rem;
 
                 &:hover {
                     border-color: #4ECDC4;
                     background: #252525;
+
+                    .item-actions .delete-btn {
+                        opacity: 1;
+                    }
                 }
 
-                .timestamp {
-                    color: #ccc;
-                    font-size: 0.85rem;
-                    margin-bottom: 0.2rem;
+                .item-content {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+
+                    .timestamp {
+                        color: #ccc;
+                        font-size: 0.85rem;
+                        margin-bottom: 0.2rem;
+                    }
+
+                    .preview {
+                        color: #888;
+                        font-size: 0.75rem;
+                    }
                 }
 
-                .preview {
-                    color: #888;
-                    font-size: 0.75rem;
+                .item-actions {
+                    .delete-btn {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: #FF6B6B;
+                        width: 24px;
+                        height: 24px;
+                        border-radius: 4px;
+                        opacity: 0.6;
+                        transition: all 0.2s;
+
+                        &:hover {
+                            background-color: rgba(255, 107, 107, 0.15);
+                            opacity: 1;
+                        }
+
+                        svg {
+                            width: 14px;
+                            height: 14px;
+                        }
+                    }
                 }
             }
         }

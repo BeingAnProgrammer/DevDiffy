@@ -13,7 +13,7 @@ export class JsonFormatterComponent {
     jsonInput = signal('');
     formattedJsonHtml = signal('');
     errorMessage = signal('');
-    history = signal<string[]>([]);
+    history = signal<{ content: string, timestamp: number }[]>([]);
 
     constructor() {
         this.loadHistory();
@@ -23,7 +23,16 @@ export class JsonFormatterComponent {
         const saved = localStorage.getItem('json_history');
         if (saved) {
             try {
-                this.history.set(JSON.parse(saved));
+                const parsed = JSON.parse(saved);
+                // Migrate old string array to new object structure if needed
+                if (Array.isArray(parsed) && parsed.length > 0 && typeof parsed[0] === 'string') {
+                    this.history.set(parsed.map((content: string) => ({
+                        content,
+                        timestamp: Date.now() // formatting wouldn't show real time for old items, but prevents crash
+                    })));
+                } else {
+                    this.history.set(parsed);
+                }
             } catch {
                 this.history.set([]);
             }
@@ -32,10 +41,15 @@ export class JsonFormatterComponent {
 
     saveHistory(json: string) {
         let currentHistory = this.history();
-        // Remove if already exists to move to top
-        currentHistory = currentHistory.filter(item => item !== json);
+        // Remove duplicate based on content
+        currentHistory = currentHistory.filter(item => item.content !== json);
+
         // Add to top
-        currentHistory.unshift(json);
+        currentHistory.unshift({
+            content: json,
+            timestamp: Date.now()
+        });
+
         // Keep only 5
         currentHistory = currentHistory.slice(0, 5);
 
@@ -43,9 +57,17 @@ export class JsonFormatterComponent {
         localStorage.setItem('json_history', JSON.stringify(currentHistory));
     }
 
-    restoreFromHistory(json: string) {
-        this.jsonInput.set(json);
+    restoreFromHistory(item: { content: string, timestamp: number }) {
+        this.jsonInput.set(item.content);
         this.formatJson();
+    }
+
+    deleteHistoryItem(index: number, event: Event) {
+        event.stopPropagation();
+        const currentHistory = this.history();
+        currentHistory.splice(index, 1);
+        this.history.set([...currentHistory]);
+        localStorage.setItem('json_history', JSON.stringify(currentHistory));
     }
 
     formatJson() {

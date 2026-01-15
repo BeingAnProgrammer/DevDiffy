@@ -66,6 +66,14 @@ export class TextDiffComponent {
         this.compare();
     }
 
+    deleteHistoryItem(index: number, event: Event) {
+        event.stopPropagation();
+        const currentHistory = this.history();
+        currentHistory.splice(index, 1);
+        this.history.set([...currentHistory]);
+        localStorage.setItem('text_diff_history', JSON.stringify(currentHistory));
+    }
+
     toggleView(mode: 'inline' | 'split') {
         this.diffMode.set(mode);
     }

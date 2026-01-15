@@ -200,33 +200,83 @@
             }
 
             .history-item {
-                background-color: #2a2a2a;
+                background-color: #1e1e1e;
                 border: 1px solid #333;
                 color: #aaa;
-                padding: 0.5rem;
+                width: auto;
+                height: auto;
+                padding: 0.6rem 0.8rem;
                 border-radius: 8px;
                 cursor: pointer;
                 font-family: 'Fira Code', monospace;
-                font-size: 0.8rem;
-                width: 50px;
-                /* Square-ish or small rect */
-                height: 40px;
+                font-size: 0.85rem;
                 display: flex;
                 align-items: center;
-                justify-content: center;
+                justify-content: space-between;
+                gap: 1rem;
                 transition: all 0.2s;
-                overflow: hidden;
+                position: relative;
 
                 &:hover {
-                    background-color: #333;
                     border-color: #4ECDC4;
+                    background-color: #252525;
                     color: #fff;
-                    transform: translateY(-2px);
+
+                    .item-actions .delete-btn {
+                        opacity: 1;
+                    }
                 }
 
-                @media (max-width: 900px) {
-                    width: auto;
-                    min-width: 40px;
+                .item-content {
+                    flex: 1;
+                    /* white-space: nowrap; REMOVED to allow column layout if needed, but flex-col handles it */
+                    overflow: hidden;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+
+                    .timestamp {
+                        color: #ccc;
+                        font-size: 0.85rem;
+                        margin-bottom: 0.2rem;
+                    }
+
+                    .preview {
+                        color: #888;
+                        font-size: 0.75rem;
+                        white-space: nowrap;
+                        text-overflow: ellipsis;
+                        width: 100%;
+                        overflow: hidden;
+                    }
+                }
+
+                .item-actions {
+                    display: flex;
+                    align-items: center;
+
+                    .delete-btn {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: #FF6B6B;
+                        width: 24px;
+                        height: 24px;
+                        border-radius: 4px;
+                        opacity: 0.6;
+                        /* Visible but subtle by default, fully opaque on parent hover */
+                        transition: all 0.2s;
+
+                        &:hover {
+                            background-color: rgba(255, 107, 107, 0.15);
+                            opacity: 1;
+                        }
+
+                        svg {
+                            width: 14px;
+                            height: 14px;
+                        }
+                    }
                 }
             }
 
